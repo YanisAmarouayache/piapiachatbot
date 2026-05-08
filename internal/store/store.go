@@ -204,6 +204,11 @@ func (s *Store) SetHandoff(ctx context.Context, conversationID, assignedTo strin
 	return err
 }
 
+func (s *Store) ReopenConversation(ctx context.Context, conversationID string) error {
+	_, err := s.pool.Exec(ctx, `update conversations set status='open', assigned_to=null, updated_at=now() where id=$1`, conversationID)
+	return err
+}
+
 func (s *Store) GetMessageForRetry(ctx context.Context, messageID string) (domain.Message, domain.Conversation, error) {
 	var m domain.Message
 	var c domain.Conversation

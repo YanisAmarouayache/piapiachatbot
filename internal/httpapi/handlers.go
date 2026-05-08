@@ -46,12 +46,14 @@ func (h *Handler) Router(metaVerifyHandler http.HandlerFunc) http.Handler {
 	r.Get("/api/conversations/{id}", h.apiGetConversation)
 	r.Post("/api/conversations/{id}/messages", h.apiSendMessage)
 	r.Post("/api/conversations/{id}/handoff", h.apiHandoff)
+	r.Post("/api/conversations/{id}/reopen", h.apiReopen)
 	r.Post("/api/messages/{id}/retry", h.apiRetry)
 
 	r.Get("/ops", h.opsList)
 	r.Get("/ops/conversations/{id}", h.opsDetail)
 	r.Post("/ops/conversations/{id}/messages", h.apiSendMessage)
 	r.Post("/ops/conversations/{id}/handoff", h.apiHandoff)
+	r.Post("/ops/conversations/{id}/reopen", h.apiReopen)
 	r.Post("/ops/messages/{id}/retry", h.apiRetry)
 	return r
 }
@@ -187,6 +189,19 @@ func (h *Handler) apiHandoff(w http.ResponseWriter, r *http.Request) {
 		assigned = "reception"
 	}
 	if err := h.Store.SetHandoff(r.Context(), id, assigned); err != nil {
+		http.Error(w, err.Error(), 500)
+		return
+	}
+	if strings.HasPrefix(r.URL.Path, "/ops/") {
+		http.Redirect(w, r, "/ops/conversations/"+id, http.StatusSeeOther)
+		return
+	}
+	writeJSON(w, map[string]any{"status": "ok"})
+}
+
+func (h *Handler) apiReopen(w http.ResponseWriter, r *http.Request) {
+	id := chi.URLParam(r, "id")
+	if err := h.Store.ReopenConversation(r.Context(), id); err != nil {
 		http.Error(w, err.Error(), 500)
 		return
 	}

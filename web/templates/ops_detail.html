@@ -21,6 +21,11 @@
     <input type="text" name="assigned_to" placeholder="assigned_to" value="reception" />
     <button type="submit">Handoff humain</button>
   </form>
+  {{if eq .Conversation.Status "handed_off"}}
+  <form method="post" action="/ops/conversations/{{.Conversation.ID}}/reopen" style="margin-top:8px;">
+    <button type="submit">Reopen auto-bot</button>
+  </form>
+  {{end}}
 
   <h2>Envoyer un message</h2>
   <form method="post" action="/ops/conversations/{{.Conversation.ID}}/messages">
