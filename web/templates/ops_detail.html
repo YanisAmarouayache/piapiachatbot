@@ -1,0 +1,46 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Conversation</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; }
+    .msg { border: 1px solid #ddd; padding: 10px; margin: 8px 0; }
+    .inbound { background: #f5f8ff; }
+    .outbound { background: #f8fff5; }
+    .failed { border-color: #c62828; }
+    textarea { width: 100%; height: 90px; }
+  </style>
+</head>
+<body>
+  <p><a href="/ops">← Retour</a></p>
+  <h1>Conversation {{.Conversation.ID}}</h1>
+  <p>Guest: {{.Conversation.GuestPhone}} | Status: <strong>{{.Conversation.Status}}</strong> | Assigned: {{.Conversation.AssignedTo}}</p>
+
+  <form method="post" action="/ops/conversations/{{.Conversation.ID}}/handoff">
+    <input type="text" name="assigned_to" placeholder="assigned_to" value="reception" />
+    <button type="submit">Handoff humain</button>
+  </form>
+
+  <h2>Envoyer un message</h2>
+  <form method="post" action="/ops/conversations/{{.Conversation.ID}}/messages">
+    <textarea name="text" required></textarea>
+    <br />
+    <button type="submit">Envoyer</button>
+  </form>
+
+  <h2>Messages</h2>
+  {{range .Messages}}
+  <div class="msg {{.Direction}} {{if eq .Status "failed"}}failed{{end}}">
+    <div><strong>{{.Direction}}</strong> | {{.CreatedAt}} | status={{.Status}}</div>
+    <div>{{.Body}}</div>
+    {{if .ErrorMessage}}<div style="color:#c62828">error: {{.ErrorMessage}}</div>{{end}}
+    {{if eq .Status "failed"}}
+    <form method="post" action="/ops/messages/{{.ID}}/retry">
+      <button type="submit">Retry</button>
+    </form>
+    {{end}}
+  </div>
+  {{end}}
+</body>
+</html>

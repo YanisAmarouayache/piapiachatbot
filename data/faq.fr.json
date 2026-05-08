@@ -1,0 +1,10 @@
+[
+  {"slug":"wifi","language":"fr","question":"Comment me connecter au Wi-Fi ?","answer":"Le Wi-Fi de l'hotel est 'HOTEL_GUEST' et le mot de passe est 'Bienvenue2026'."},
+  {"slug":"breakfast_hours","language":"fr","question":"Quels sont les horaires du petit dejeuner ?","answer":"Le petit dejeuner est servi de 6h30 a 10h30 en semaine et de 7h00 a 11h00 le week-end."},
+  {"slug":"parking","language":"fr","question":"Avez-vous un parking ?","answer":"Oui, un parking est disponible au sous-sol. Tarif: 15 EUR/nuit."},
+  {"slug":"checkin_checkout","language":"fr","question":"Heures de check-in/check-out ?","answer":"Check-in a partir de 15h00 et check-out avant 12h00."},
+  {"slug":"late_checkout","language":"fr","question":"Puis-je faire un late checkout ?","answer":"Le late checkout est possible selon disponibilite. Merci de confirmer avec la reception."},
+  {"slug":"housekeeping","language":"fr","question":"Pouvez-vous envoyer le menage ?","answer":"Bien sur. Nous prevenons l'equipe housekeeping immediatement."},
+  {"slug":"maintenance","language":"fr","question":"J'ai un probleme technique","answer":"Desole pour le desagrement. Nous envoyons un technicien rapidement."},
+  {"slug":"human","language":"fr","question":"Je veux parler a la reception","answer":"Je transfere votre demande a un agent de reception."}
+]

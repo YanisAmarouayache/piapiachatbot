@@ -1,0 +1,10 @@
+[
+  {"slug":"wifi","language":"en","question":"How do I connect to Wi-Fi?","answer":"The hotel Wi-Fi is 'HOTEL_GUEST' and the password is 'Welcome2026'."},
+  {"slug":"breakfast_hours","language":"en","question":"What are breakfast hours?","answer":"Breakfast is served 6:30-10:30 on weekdays and 7:00-11:00 on weekends."},
+  {"slug":"parking","language":"en","question":"Do you have parking?","answer":"Yes, parking is available in the basement. Rate: EUR 15/night."},
+  {"slug":"checkin_checkout","language":"en","question":"Check-in/check-out times?","answer":"Check-in from 3:00 PM and check-out before 12:00 PM."},
+  {"slug":"late_checkout","language":"en","question":"Can I get late checkout?","answer":"Late checkout is subject to availability. Please confirm with reception."},
+  {"slug":"housekeeping","language":"en","question":"Can housekeeping come?","answer":"Sure, we are notifying housekeeping right away."},
+  {"slug":"maintenance","language":"en","question":"I have a technical issue","answer":"Sorry for the inconvenience. We are sending maintenance shortly."},
+  {"slug":"human","language":"en","question":"I need a human agent","answer":"I am handing your request to reception now."}
+]
