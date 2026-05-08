@@ -18,7 +18,7 @@ import (
 )
 
 func main() {
-	_ = godotenv.Load()
+	_ = godotenv.Overload()
 	cfg := config.Load()
 	ctx := context.Background()
 

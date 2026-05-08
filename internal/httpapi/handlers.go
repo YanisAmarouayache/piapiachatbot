@@ -228,6 +228,7 @@ func (h *Handler) opsList(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), 500)
 		return
 	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_ = h.Templates.ExecuteTemplate(w, "ops_list.html", map[string]any{"Conversations": items})
 }
 
@@ -238,6 +239,7 @@ func (h *Handler) opsDetail(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "not found", 404)
 		return
 	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_ = h.Templates.ExecuteTemplate(w, "ops_detail.html", map[string]any{"Conversation": c, "Messages": msgs})
 }
 

@@ -2,3 +2,6 @@
 api.exe
 api.exe~
 *.log
+ngrok.local.yml
+cloudflared.log
+cloudflared.err.log
