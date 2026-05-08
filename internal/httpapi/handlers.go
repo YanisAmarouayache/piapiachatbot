@@ -96,7 +96,7 @@ func (h *Handler) twilioWebhook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	_, decision := h.Chat.HandleInbound(in.Text)
+	_, decision := h.Chat.HandleInbound(ctx, in.Text)
 	if decision.Action == "handoff" {
 		_ = h.Store.SetHandoff(ctx, conv.ID, "reception")
 	}
@@ -254,3 +254,4 @@ func strPtr(v string) *string {
 	}
 	return &v
 }
+

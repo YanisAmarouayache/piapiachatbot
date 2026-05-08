@@ -1,6 +1,7 @@
 ﻿package chat
 
 import (
+	"context"
 	"regexp"
 	"strings"
 
@@ -9,26 +10,36 @@ import (
 
 var punctuation = regexp.MustCompile(`[^\p{L}\p{N}\s-]`)
 
-type Engine struct {
-	faqBySlug map[string]string
+type LLM interface {
+	Reply(ctx context.Context, userText string) (string, error)
 }
 
-func NewEngine(faq []domain.FAQEntry, language string) *Engine {
+type Engine struct {
+	faqBySlug map[string]string
+	llm       LLM
+}
+
+func NewEngine(faq []domain.FAQEntry, language string, llm LLM) *Engine {
 	m := map[string]string{}
 	for _, e := range faq {
 		if e.Language == language {
 			m[e.Slug] = e.Answer
 		}
 	}
-	return &Engine{faqBySlug: m}
+	return &Engine{faqBySlug: m, llm: llm}
 }
 
-func (e *Engine) HandleInbound(text string) (intent string, decision domain.ChatDecision) {
+func (e *Engine) HandleInbound(ctx context.Context, text string) (intent string, decision domain.ChatDecision) {
 	intent = detectIntent(text)
 	if intent == "human" {
 		return intent, domain.ChatDecision{Action: "handoff", Text: e.answerFor(intent), Reason: "guest_requested_human"}
 	}
 	if intent == "fallback" {
+		if e.llm != nil {
+			if out, err := e.llm.Reply(ctx, text); err == nil && strings.TrimSpace(out) != "" {
+				return intent, domain.ChatDecision{Action: "reply", Text: out, Reason: "llm_fallback"}
+			}
+		}
 		return intent, domain.ChatDecision{Action: "reply", Text: "Je peux vous aider pour le Wi-Fi, le parking, le check-in/check-out ou joindre la reception.", Reason: "fallback"}
 	}
 	return intent, domain.ChatDecision{Action: "reply", Text: e.answerFor(intent), Reason: "faq_match"}

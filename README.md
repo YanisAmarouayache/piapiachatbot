@@ -1,4 +1,4 @@
-﻿# Hotel WhatsApp POC (Go)
+# Hotel WhatsApp POC (Go)
 
 POC WhatsApp hotel en Go, base sur Twilio WhatsApp Sandbox pour test immediat via webhook public.
 
@@ -103,3 +103,19 @@ Actions UI:
 - Deduplication via index unique `(provider, provider_message_id)`.
 - Validation signature Twilio activable via `TWILIO_SIGNATURE_VALIDATION=true`.
 
+
+## Optional: Groq LLM fallback
+
+You can enable a smarter fallback reply using Groq while keeping keyword intents first.
+
+Env vars:
+
+- `GROQ_ENABLED=true`
+- `GROQ_API_KEY=...`
+- `GROQ_MODEL=llama-3.1-8b-instant`
+
+Behavior:
+
+- Known intents (`wifi`, `parking`, etc.) still return static FAQ answers.
+- Only `fallback` messages call Groq.
+- If Groq fails, app falls back to static default response.

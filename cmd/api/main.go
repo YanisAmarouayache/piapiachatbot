@@ -36,7 +36,12 @@ func main() {
 	if err != nil {
 		log.Fatalf("load faq: %v", err)
 	}
-	engine := chat.NewEngine(faq, "fr")
+
+	var llm chat.LLM
+	if cfg.GroqEnabled {
+		llm = &chat.GroqClient{APIKey: cfg.GroqAPIKey, Model: cfg.GroqModel}
+	}
+	engine := chat.NewEngine(faq, "fr", llm)
 
 	sender := &twilio.Sender{
 		AccountSID: cfg.TwilioAccountSID,
